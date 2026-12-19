@@ -1,0 +1,24 @@
+env_id: "FetchReach-v4"
+seeds: [0, 1, 2, 3, 4]
+total_timesteps: 20000
+eval_freq: 2000
+n_eval_episodes: 20
+output_dir: "outputs/sac_her_baseline"
+
+sac:
+  policy: "MultiInputPolicy"
+  learning_rate: 0.001
+  buffer_size: 1000000
+  learning_starts: 1000
+  batch_size: 256
+  tau: 0.05
+  gamma: 0.95
+  ent_coef: "auto"
+  train_freq: 1
+  gradient_steps: 1
+  policy_kwargs:
+    net_arch: [256, 256]
+
+her:
+  n_sampled_goal: 4
+  goal_selection_strategy: "future"
