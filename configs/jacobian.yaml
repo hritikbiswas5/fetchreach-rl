@@ -1,0 +1,12 @@
+env_id: "FetchReach-v4"
+site_name: "robot0:grip"
+seed: 0
+n_eval_episodes: 100
+max_steps: 50
+
+controller:
+  kp: 1.0
+  damping: 0.05
+  max_action: 1.0
+  action_scale: 0.05  # FetchReach scales normalized actions internally by 0.05 m
+  gripper_action: 0.0

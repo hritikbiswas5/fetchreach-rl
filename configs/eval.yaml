@@ -1,0 +1,13 @@
+env_id: "FetchReach-v4"
+seeds: [0, 1, 2, 3, 4]
+n_eval_episodes: 100
+max_steps: 50
+sac_model_dir: "outputs/sac_her_baseline"
+sac_model_subpath: "best_model/best_model.zip"
+jacobian_config: "configs/jacobian.yaml"
+output_json: "outputs/eval_sweep.json"
+
+randomization:
+  friction_scales: [1.0, 0.5, 2.0, 5.0]
+  mass_scales: [1.0, 0.5, 2.0, 5.0]
+  target_noise_stds: [0.0, 0.01, 0.02, 0.05]
