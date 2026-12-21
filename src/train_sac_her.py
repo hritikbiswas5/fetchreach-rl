@@ -9,23 +9,36 @@ from stable_baselines3 import SAC, HerReplayBuffer
 from stable_baselines3.common.callbacks import EvalCallback
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.utils import set_random_seed
+from domain_rand import DomainRandomizationWrapper
 
 
-def make_env(env_id: str, seed: int, log_dir: Path | None = None):
+def make_env(
+    env_id: str,
+    seed: int,
+    log_dir: Path | None = None,
+    dr_cfg: dict | None = None,
+):
     env = gym.make(env_id)
+    if dr_cfg:
+        env = DomainRandomizationWrapper(
+            env,
+            friction_scale=float(dr_cfg.get("friction_scale", 1.0)),
+            mass_scale=float(dr_cfg.get("mass_scale", 1.0)),
+            target_noise_std=float(dr_cfg.get("target_noise_std", 0.0)),
+            seed=seed,
+        )
     if log_dir is not None:
         log_dir.mkdir(parents=True, exist_ok=True)
         env = Monitor(env, str(log_dir), info_keywords=("is_success",))
     env.reset(seed=seed)
     return env
 
-
 def train_seed(cfg: dict, seed: int, device: str):
     set_random_seed(seed)
     run_dir = Path(cfg["output_dir"]) / f"seed_{seed}"
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    train_env = make_env(cfg["env_id"], seed, run_dir / "train")
+    train_env = make_env(cfg["env_id"], seed, run_dir / "train", dr_cfg=cfg.get("domain_rand"))
     eval_env = make_env(cfg["env_id"], seed + 1000, run_dir / "eval")
 
     eval_callback = EvalCallback(
