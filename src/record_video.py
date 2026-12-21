@@ -18,7 +18,12 @@ def main():
 
     os.environ.setdefault("MUJOCO_GL", "egl")
     env = gym.make(args.env_id, render_mode="rgb_array")
-    model = SAC.load(args.model, env=env)
+    model = SAC.load(
+    args.model,
+    env=env,
+    device="cpu",
+    custom_objects={"buffer_size": 1},
+    )
 
     obs, info = env.reset(seed=args.seed)
     frames = []
