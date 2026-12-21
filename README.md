@@ -26,8 +26,8 @@ Benchmarking **SAC + HER** (Stable-Baselines3) against a classical **Jacobian da
 ![Learning Curves](docs/plots/fig1_learning_curves.png)
 ![Target Noise Robustness](docs/plots/fig2_target_noise_robustness.png)
 ![Full Robustness Matrix](docs/plots/fig3_full_robustness_matrix.png)
-https://github.com/user-attachments/assets/a3fb420f-a8e6-47ea-bb21-f69901e9f392
 
+https://github.com/user-attachments/assets/a3fb420f-a8e6-47ea-bb21-f69901e9f392
 
 
 ## Quickstart (Docker — Headless)
