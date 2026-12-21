@@ -1,0 +1,9 @@
+services:
+  fetchreach:
+    build: .
+    environment:
+      - MUJOCO_GL=egl
+      - PYTHONPATH=src
+    volumes:
+      - ./outputs:/app/outputs
+    command: python src/eval.py --config configs/eval.yaml
